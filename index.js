@@ -28,7 +28,8 @@ const { bodegas, subwayLines, boroughs } = require("./data.js");
 //   // logs "hello"
 
 function runTwice(cb) {
-  // TODO: invoke cb twice
+  cb();
+  cb();
 }
 
 // =====================================================
@@ -44,9 +45,11 @@ function runTwice(cb) {
 //   ["Sunset Park Deli (Brooklyn)", "Tito's Grocery (Bronx)", ...]
 
 function listBodegas() {
-  // TODO: use forEach to build and return the array
+  let bodegaList = [];
+  bodegas.forEach((bodega) => 
+    bodegaList.push(bodega.name + " (" + bodega.borough + ")"))
+  return bodegaList;
 }
-
 // =====================================================
 // EXERCISE 3 — forEach with index: Numbered subway lines
 // =====================================================
@@ -57,7 +60,11 @@ function listBodegas() {
 //   ["1. A train", "2. L train", "3. 7 train", ...]
 
 function numberedSubwayLines() {
-  // TODO: use forEach with an index argument
+  let numberedLines = [];
+  subwayLines.forEach((subway, index) => {
+    numberedLines.push((index + 1) + ". " + subway.line + " train")
+  })
+  return numberedLines;
 }
 
 // =====================================================
@@ -69,7 +76,7 @@ function numberedSubwayLines() {
 //   ["Sunset Park Deli", "Tito's Grocery", "Lucky 7 Deli", ...]
 
 function bodegaNames() {
-  // TODO: use map
+  return bodegas.map((bodega) => bodega.name);
 }
 
 // =====================================================
@@ -89,9 +96,19 @@ function bodegaNames() {
 // return new objects (spread operator `...` is your friend).
 
 function boroughsWithDensity() {
-  // TODO: use map
-}
+  let boroughsWithDensity = [];
 
+  boroughs.map((borough) => {
+    let newBorough = {
+      ...borough,
+      density: Math.round(borough.population / borough.areaSqMi)
+    }
+    boroughsWithDensity.push(newBorough);
+  })
+
+  return boroughsWithDensity;
+}
+//console.log(boroughsWithDensity());
 // =====================================================
 // EXERCISE 6 — reduce: Total stations across all lines
 // =====================================================
@@ -102,7 +119,7 @@ function boroughsWithDensity() {
 //   203
 
 function totalStations() {
-  // TODO: use reduce
+  return subwayLines.reduce((acc, subway) => acc + subway.stations, 0)
 }
 
 // =====================================================
@@ -122,9 +139,15 @@ function totalStations() {
 // Hint: the accumulator should start as an empty object `{}`.
 
 function bodegasByBorough() {
-  // TODO: use reduce
+  const output = bodegas.reduce((acc, bodega) => {
+    if(!acc[bodega.borough]){
+      acc[bodega.borough] = [];
+    }
+    acc[bodega.borough].push(bodega.name)
+    return acc;
+  }, {});
+  return output;
 }
-
 // =====================================================
 // STRETCH — Combine all three: Average BEC price in 24-hr bodegas
 // =====================================================
@@ -137,9 +160,15 @@ function bodegasByBorough() {
 //   5.25
 
 function avgBecPrice24Hr() {
-  // TODO: chain array methods
-}
+  
+  const bodegasOpen24Hours = bodegas.filter(bodega => bodega.open24Hours);
+  const pricesOfBEC = bodegasOpen24Hours.map((bodega) => bodega.baconEggCheese)
+  const sumOfBecPrices = pricesOfBEC.reduce((acc, price) => acc + price, 0);
+  const avgBecPrice24Hr = sumOfBecPrices / bodegasOpen24Hours.length;
 
+  return avgBecPrice24Hr;
+}
+console.log(avgBecPrice24Hr());
 // =====================================================
 // Don't touch below — exports for the test runner.
 // =====================================================
