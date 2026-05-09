@@ -29,6 +29,8 @@ const { bodegas, subwayLines, boroughs } = require("./data.js");
 
 function runTwice(cb) {
   // TODO: invoke cb twice
+  cb();
+  cb();
 }
 
 // =====================================================
@@ -45,6 +47,11 @@ function runTwice(cb) {
 
 function listBodegas() {
   // TODO: use forEach to build and return the array
+  let result = [];
+  bodegas.forEach(function(bodega){
+    result.push(bodega.name + " (" + bodega.borough + ")");
+  });
+  return result;
 }
 
 // =====================================================
@@ -58,6 +65,11 @@ function listBodegas() {
 
 function numberedSubwayLines() {
   // TODO: use forEach with an index argument
+  let result = [];
+  subwayLines.forEach(function(line,index){
+    result.push((index + 1) + ". "+ line.line + " train");
+  });
+  return result;
 }
 
 // =====================================================
@@ -70,6 +82,9 @@ function numberedSubwayLines() {
 
 function bodegaNames() {
   // TODO: use map
+  return bodegas.map(function(bodega){
+    return bodega.name;
+  });
 }
 
 // =====================================================
@@ -90,6 +105,12 @@ function bodegaNames() {
 
 function boroughsWithDensity() {
   // TODO: use map
+  return boroughs.map(function(borough){
+    return{
+      ...borough,
+      density: Math.round(borough.population / borough.areaSqMi)
+    };
+  });
 }
 
 // =====================================================
@@ -103,6 +124,9 @@ function boroughsWithDensity() {
 
 function totalStations() {
   // TODO: use reduce
+  return subwayLines.reduce(function(total,line){
+    return total+line.stations;
+  },0);
 }
 
 // =====================================================
@@ -123,6 +147,13 @@ function totalStations() {
 
 function bodegasByBorough() {
   // TODO: use reduce
+  return bodegas.reduce(function(acc,bodega){
+    if(!acc[bodega.borough]){
+      acc[bodega.borough] = [];
+    }
+    acc[bodega.borough].push(bodega.name);
+    return acc;
+  },{});
 }
 
 // =====================================================
@@ -138,6 +169,15 @@ function bodegasByBorough() {
 
 function avgBecPrice24Hr() {
   // TODO: chain array methods
+
+  let prices = bodegas
+    .filter(function(b) { return b.open24Hours; })
+    .map(function(b) { return b.baconEggCheese; });
+  
+  let sum = prices.reduce(function(total, price) { return total + price; }, 0);
+  
+  return Math.round((sum / prices.length) * 100) / 100;
+
 }
 
 // =====================================================
