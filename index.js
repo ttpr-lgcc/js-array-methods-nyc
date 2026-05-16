@@ -28,7 +28,8 @@ const { bodegas, subwayLines, boroughs } = require("./data.js");
 //   // logs "hello"
 
 function runTwice(cb) {
-  // TODO: invoke cb twice
+  cb()
+  cb()
 }
 
 // =====================================================
@@ -45,6 +46,14 @@ function runTwice(cb) {
 
 function listBodegas() {
   // TODO: use forEach to build and return the array
+  const bodega_array = [];
+
+  bodegas.forEach((bodega) => {
+    bodega_array.push(`${bodega.name} (${bodega.borough})`)
+  })
+
+  return bodega_array;
+
 }
 
 // =====================================================
@@ -58,6 +67,13 @@ function listBodegas() {
 
 function numberedSubwayLines() {
   // TODO: use forEach with an index argument
+  const numbered_subwayLines_array = [];
+
+  subwayLines.forEach((line, i) => {
+    numbered_subwayLines_array.push(`${i + 1}. ${line.line} train`)
+  })
+
+  return numbered_subwayLines_array;
 }
 
 // =====================================================
@@ -70,6 +86,9 @@ function numberedSubwayLines() {
 
 function bodegaNames() {
   // TODO: use map
+  return bodegas.map((bodega) => {
+    return bodega.name
+  })
 }
 
 // =====================================================
@@ -89,6 +108,13 @@ function bodegaNames() {
 // return new objects (spread operator `...` is your friend).
 
 function boroughsWithDensity() {
+  const newBoroughsArray = boroughs.map((borough) => {
+    let density = Math.round(borough.population / borough.areaSqMi)
+
+    return {...borough, density: density}
+  })
+
+  return newBoroughsArray;
   // TODO: use map
 }
 
@@ -102,7 +128,13 @@ function boroughsWithDensity() {
 //   203
 
 function totalStations() {
+  const totalStations  = subwayLines.reduce((accumulator, line) => {
+
+    return accumulator + line.stations
+  },0)
   // TODO: use reduce
+
+  return totalStations;
 }
 
 // =====================================================
@@ -123,6 +155,20 @@ function totalStations() {
 
 function bodegasByBorough() {
   // TODO: use reduce
+  const result = bodegas.reduce((acc, currentItem) => {
+    const key = currentItem.borough;
+
+    if(!acc[key]) {
+      acc[key] = []
+    }
+
+    acc[key].push(currentItem.name)
+
+    return acc;
+    
+  }, {})
+
+  return result;
 }
 
 // =====================================================
@@ -138,6 +184,19 @@ function bodegasByBorough() {
 
 function avgBecPrice24Hr() {
   // TODO: chain array methods
+  const isOpen24Hrs = bodegas.filter((bodega) => {
+    return bodega.open24Hours === true
+  })
+  
+  const total = isOpen24Hrs.reduce((acc, currentItem, index) => {
+    
+    return acc + currentItem.baconEggCheese
+    
+  }, 0)
+
+  const fixedDecimal = total / isOpen24Hrs.length
+
+  return parseFloat(fixedDecimal.toFixed(2));
 }
 
 // =====================================================
